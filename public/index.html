@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22283e">
+  <meta name="description" content="Game berburu benda di kelas dengan bantuan AI.">
+  <title>Pemburu Benda: Edisi Kampus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <main class="app">
+    <section class="card screen start-screen" id="screen-start">
+      <div class="brand"><img src="/logo.png" alt="AI Connect" width="565" height="109"></div>
+      <div class="mascot" aria-hidden="true">🕵️</div>
+      <h1 class="title">Pemburu<br><span>Benda</span></h1>
+      <p class="intro">Bongkar tasmu, angkat barangnya ke depan kamera, dan biarkan AI mengecek! 🔍</p>
+
+      <h2 class="group-title">PILIH LEVEL</h2>
+      <div class="choices" data-target="level" role="group" aria-label="Pilih level">
+        <button class="chip active" type="button" data-value="1" aria-pressed="true"><span>🐣</span>Mudah</button>
+        <button class="chip" type="button" data-value="2" aria-pressed="false"><span>🦊</span>Sedang</button>
+        <button class="chip" type="button" data-value="3" aria-pressed="false"><span>🦁</span>Sulit</button>
+        <button class="chip" type="button" data-value="0" aria-pressed="false"><span>🎲</span>Campur</button>
+      </div>
+      <input id="level" type="hidden" value="1">
+
+      <h2 class="group-title rounds-title">JUMLAH RONDE</h2>
+      <div class="choices small" data-target="rounds" role="group" aria-label="Pilih jumlah ronde">
+        <button class="chip" type="button" data-value="3" aria-pressed="false">3</button>
+        <button class="chip active" type="button" data-value="5" aria-pressed="true">5</button>
+        <button class="chip" type="button" data-value="10" aria-pressed="false">10</button>
+      </div>
+      <input id="rounds" type="hidden" value="5">
+
+      <div class="start-actions">
+        <button class="button button-main" id="btn-start" type="button">🚀 Mulai Berburu!</button>
+        <div class="secondary-actions">
+          <button class="button button-light" id="btn-test-camera" type="button">📷 Uji Kamera</button>
+          <button class="button button-light" id="btn-qr-open" type="button">QR untuk HP</button>
+        </div>
+      </div>
+      <p id="start-status" class="notice" role="status" aria-live="polite"></p>
+      <button id="btn-start-retry" class="text-button" type="button" hidden>Coba Lagi</button>
+    </section>
+
+    <section class="card screen play-screen" id="screen-play" hidden>
+      <div class="hud" aria-label="Status permainan">
+        <div class="pill">🎯 <span id="round-no">1</span>/<span id="round-total">5</span></div>
+        <div class="pill time-pill" id="time-pill">⏱️ <span id="time-left">30</span></div>
+        <div class="pill score-pill">⭐ <span id="score">0</span></div>
+      </div>
+      <div class="timer" aria-label="Waktu tersisa"><div id="timer-bar"></div></div>
+
+      <div class="target-card" id="target-card">
+        <p>Ayo cari...</p>
+        <div class="target-emoji" id="target-emoji">💻</div>
+        <h2 id="target">LAPTOP</h2>
+        <p class="hint">💡 <span id="hint"></span></p>
+      </div>
+
+      <div class="camera-area">
+        <div class="cam-wrap" id="cam-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="scan" id="scan" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="laser"></div></div>
+          <div class="badge" id="camera-badge">🔴 Angkat benda ke depan kamera</div>
+          <button id="btn-flip" class="flip-button" type="button" aria-label="Ganti kamera" title="Ganti kamera" hidden>🔄</button>
+        </div>
+        <img id="preview" alt="Gambar yang diperiksa AI" hidden>
+      </div>
+
+      <div class="game-feedback">
+        <p id="status" class="status" role="status" aria-live="polite">🔍 Mencari benda...</p>
+        <p id="seen" class="seen" aria-live="polite"></p>
+      </div>
+      <div class="game-actions">
+        <label class="button button-light photo-button" for="camera">📷 Foto Sekarang</label>
+        <input id="camera" type="file" accept="image/*" capture="environment">
+        <button class="button button-warm" id="btn-skip" type="button">Lewati ⏭️</button>
+        <button class="button button-main" id="btn-next" type="button" hidden>Lanjut ➜</button>
+        <button class="button button-light" id="btn-retry" type="button" hidden>Coba Lagi</button>
+        <button class="text-button" id="btn-back" type="button">Kembali ke awal</button>
+      </div>
+    </section>
+
+    <section class="card screen end-screen" id="screen-end" hidden>
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h1 class="title">Selesai<br><span>Berburu!</span></h1>
+      <p id="stars" class="stars" aria-label="Bintang">⭐⭐⭐</p>
+      <p class="final-score">Skor kamu <strong id="final-score">0</strong></p>
+      <h2 id="end-message" class="end-message">Pemburu Hebat! 🎉</h2>
+      <ul class="summary" id="summary"></ul>
+      <button class="button button-main" id="btn-again" type="button">🔁 Main Lagi</button>
+      <div class="brand brand-small"><img src="/logo.png" alt="AI Connect" width="565" height="109"></div>
+    </section>
+  </main>
+
+  <dialog id="qr-dialog" aria-labelledby="qr-title">
+    <div class="qr-panel">
+      <button class="dialog-close" id="btn-qr-close" type="button" aria-label="Tutup">×</button>
+      <h2 id="qr-title">📱 QR untuk HP</h2>
+      <p class="qr-help">Pilih alamat jaringan yang sama dengan HP. Pastikan server HTTPS aktif.</p>
+      <label for="qr-address">Alamat jaringan</label>
+      <select id="qr-address"></select>
+      <a id="qr-link" class="qr-link" href="#" target="_blank" rel="noreferrer" hidden></a>
+      <div class="qr-frame">
+        <img id="qr-image" alt="Kode QR untuk membuka game di HP" referrerpolicy="no-referrer" hidden>
+        <p id="qr-status" role="status" aria-live="polite">Memeriksa alamat jaringan...</p>
+      </div>
+      <p id="qr-error" class="qr-error" role="alert"></p>
+      <div class="qr-actions">
+        <button class="button button-light" id="btn-qr-retry" type="button" hidden>Coba Lagi</button>
+        <button class="button button-light" id="btn-qr-copy" type="button" disabled>Salin Tautan</button>
+        <button class="button button-light" id="btn-qr-download" type="button" disabled>Unduh QR PNG</button>
+        <button class="button button-main" id="btn-qr-done" type="button">Tutup</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <script src="/bg.js"></script>
+  <script src="/fit.js"></script>
+  <script src="/objects.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>

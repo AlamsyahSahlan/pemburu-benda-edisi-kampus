@@ -1,0 +1,15 @@
+{
+  "name": "pemburu-benda-edisi-kampus",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Game mencari benda di kelas dengan Object Detection dari Apilogy",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "cert": "node scripts/make-cert.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

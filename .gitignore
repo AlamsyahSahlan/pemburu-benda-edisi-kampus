@@ -1,0 +1,9 @@
+.env
+certs/
+node_modules/
+*.pem
+*.log
+.vercel
+.env*
+!.env.example
+
