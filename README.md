@@ -130,27 +130,32 @@ Berikut tahapan lengkap pembuatan **Pemburu Benda: Edisi Kampus** dari nol sampa
 
 ---
 
-## 🚀 Cara Menjalankan Proyek di Komputer Sendiri
+## 🚀 Cara Menjalankan Proyek di Komputer Sendiri (*Localhost*)
 
-### 1. Unduh Proyek
-```bash
-git clone https://github.com/AlamsyahSahlan/pemburu-benda-edisi-kampus.git
-cd pemburu-benda-edisi-kampus
-```
+### 1. Unduh Proyek dari GitHub
+Pilih salah satu cara di bawah ini:
 
-### 2. Atur Kunci API
-1. Pastikan **Node.js 20.12 atau lebih baru** sudah terpasang.
-2. Salin `.env.example` menjadi `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-3. Buka file `.env` lalu isi `APILOGY_API_KEY` dengan kunci Apilogy Anda.
+- **Cara A — Unduh file ZIP (paling mudah, tanpa perlu Git):**
+  1. Klik tombol hijau **Code** di bagian atas halaman GitHub ini.
+  2. Pilih **Download ZIP**.
+  3. Ekstrak file ZIP hasil unduhan, lalu buka foldernya di Visual Studio Code atau terminal.
+- **Cara B — Menggunakan Git:**
+  ```bash
+  git clone https://github.com/AlamsyahSahlan/pemburu-benda-edisi-kampus.git
+  cd pemburu-benda-edisi-kampus
+  ```
 
-### 3. Jalankan Game
+### 2. Atur Kunci API Apilogy
+1. Pastikan **Node.js 20.12 atau lebih baru** sudah terpasang di komputer Anda.
+2. Salin file `.env.example` lalu ganti nama salinannya menjadi `.env` (bisa langsung di File Explorer atau dengan perintah `copy .env.example .env` di Windows / `cp .env.example .env` di macOS & Linux).
+3. Buka file `.env` lalu isi `APILOGY_API_KEY=` dengan kunci *Application Programming Interface* (API) **Object Detection** dari akun Apilogy Anda.
+
+### 3. Jalankan Game di Localhost
+Buka terminal di dalam folder proyek, lalu jalankan:
 ```bash
 npm start
 ```
-Buka browser di **`http://localhost:3000`**, lalu pilih **Uji Kamera** untuk memastikan kamera dan layanan deteksi bekerja sebelum mulai bermain.
+Buka browser lalu ketik alamat **`http://localhost:3000`**. Pilih **Uji Kamera** untuk memastikan kamera dan layanan deteksi bekerja sebelum mulai bermain.
 
 ### 4. Main dari HP lewat Wi-Fi Lokal (Opsional)
 1. Jalankan perintah pembuatan sertifikat sekali saja:
@@ -165,6 +170,23 @@ Buka browser di **`http://localhost:3000`**, lalu pilih **Uji Kamera** untuk mem
 npm test
 ```
 Tes otomatis tidak membutuhkan kamera maupun kunci Apilogy asli.
+
+---
+
+## 🎨 Cara Mengedit Tampilan (*Frontend*) & Daftar Benda
+
+Jika ingin mengubah tampilan atau isi game di komputer lokal (*localhost*), cukup edit file di dalam folder `public/`:
+
+| File | Bagian yang Diubah |
+| --- | --- |
+| [`public/index.html`](public/index.html) | Teks judul, deskripsi, nama level, dan tombol |
+| [`public/style.css`](public/style.css) | Warna latar belakang, warna tombol, jenis huruf, dan tata letak |
+| [`public/objects.js`](public/objects.js) | Daftar barang yang harus dicari pada tiap level (memakai 80 label COCO) |
+| [`public/game.js`](public/game.js) | Aturan permainan, durasi waktu per ronde, dan perhitungan skor |
+| `public/logo.png` & `public/stickers/` | Gambar logo di bagian atas dan stiker hiasan latar belakang |
+
+Setelah mengedit dan menyimpan file, cukup muat ulang (*refresh*) halaman **`http://localhost:3000`** di browser untuk langsung melihat hasilnya.
+
 
 ---
 
